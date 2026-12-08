@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "manifest_state": "AUTHOR_APPROVED",
+  "author_approval": {
+    "approved_by": "TSV",
+    "approved_at": "2026-11-10",
+    "approval_ref": "AUTHOR_RULINGS.md#approval",
+    "approval_version": "1"
+  },
+  "source": {
+    "repository": "../../LargeTimeKFP",
+    "path": "main-ndim-projection.tex",
+    "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+    "sha256": "04997f957444c9a49553cb142f8b93daf220e8c68e3cdcfb59be19474a7fc142",
+    "labels": {
+      "eq:stationary-kfp": 225,
+      "eq:stationary-approx": 230,
+      "thm:intro-weighted-L2": 286,
+      "thm:intro-structure": 368,
+      "eq:first-integral-space": 426,
+      "thm:selected-stationary-limit": 465,
+      "eq:selected-limit-variational": 473,
+      "eq:limit-transport-corrector": 552,
+      "thm:intro-rate": 562,
+      "eq:weak-operators": 670,
+      "eq:approx-1": 1080,
+      "def:SM": 1593,
+      "lem:stationary-kinetic-smoothness": 1600,
+      "app:weighted-smoothness": 5364
+    }
+  },
+  "contract": {
+    "id": "main-ndim-projection.definitions",
+    "version": "1"
+  },
+  "path": "StationaryKFP/Defs.lean",
+  "full_file_sha256": "e7d126f784fa384dbe184dec3fa3099451681c48aee90d74b02c9a9986dafb21",
+  "abi_sha256": "fe110c805158a5847eb5229d64f575245bdb8e81b2d2830a5682c50eb366ef63",
+  "exports": [
+    {
+      "export": "StationaryKFP.Vec",
+      "kind": "abbrev",
+      "source": "main-ndim-projection.tex:117-119"
+    },
+    {
+      "export": "StationaryKFP.latticeVec",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:117-119"
+    },
+    {
+      "export": "StationaryKFP.IsPeriodic",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:117-119"
+    },
+    {
+      "export": "StationaryKFP.IsPeriodicInPosition",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:117-119"
+    },
+    {
+      "export": "StationaryKFP.unitCube",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:117-119,640"
+    },
+    {
+      "export": "StationaryKFP.torusVolume",
+      "kind": "abbrev",
+      "source": "main-ndim-projection.tex:117-119,640"
+    },
+    {
+      "export": "StationaryKFP.phaseVolume",
+      "kind": "abbrev",
+      "source": "main-ndim-projection.tex:117-119"
+    },
+    {
+      "export": "StationaryKFP.divergence",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:120-121"
+    },
+    {
+      "export": "StationaryKFP.acceleration",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:160-166"
+    },
+    {
+      "export": "StationaryKFP.correctedDrift",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:160-163"
+    },
+    {
+      "export": "StationaryKFP.maxwellian",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:261-263"
+    },
+    {
+      "export": "StationaryKFP.localMaxwellian",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:261-263"
+    },
+    {
+      "export": "StationaryKFP.stationaryKFPOperator",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:221-226"
+    },
+    {
+      "export": "StationaryKFP.stationaryCorrectedOperator",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:227-231"
+    },
+    {
+      "export": "StationaryKFP.IsKineticStationaryDensity",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:219-232,238-241,5427-5430"
+    },
+    {
+      "export": "StationaryKFP.IsCorrectedStationaryDensity",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:219-237"
+    },
+    {
+      "export": "StationaryKFP.gaussianPhaseMeasure",
+      "kind": "abbrev",
+      "source": "main-ndim-projection.tex:988"
+    },
+    {
+      "export": "StationaryKFP.MemSM",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:1592-1597"
+    },
+    {
+      "export": "StationaryKFP.centeredProfile",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:1076-1081"
+    },
+    {
+      "export": "StationaryKFP.inverseMaxwellianMeasure",
+      "kind": "abbrev",
+      "source": "main-ndim-projection.tex:274-277"
+    },
+    {
+      "export": "StationaryKFP.weightedL2Norm",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:274-277"
+    },
+    {
+      "export": "StationaryKFP.marginal",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:312-315"
+    },
+    {
+      "export": "StationaryKFP.flux",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:344-348"
+    },
+    {
+      "export": "StationaryKFP.torusL2Norm",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:376-378,640,648-652"
+    },
+    {
+      "export": "StationaryKFP.h1Norm",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:383,648-652"
+    },
+    {
+      "export": "StationaryKFP.HasWeakGradient",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:424,648-652"
+    },
+    {
+      "export": "StationaryKFP.IsPeriodicH1With",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:424,648-652"
+    },
+    {
+      "export": "StationaryKFP.IsFirstIntegral",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:422-427"
+    },
+    {
+      "export": "StationaryKFP.IsSelectedLimit",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:466-474"
+    },
+    {
+      "export": "StationaryKFP.IsTransportCorrector",
+      "kind": "def",
+      "source": "main-ndim-projection.tex:542-545,549-553,570-571,664-671"
+    }
+  ]
+}

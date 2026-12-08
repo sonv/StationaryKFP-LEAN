@@ -1,0 +1,75 @@
+import Lean
+
+/-!
+Kernel replay of every constant that the `StationaryKFP` root module brings in from project modules
+(`StationaryKFP.*`): the library modules it imports, the eight frozen files it imports and, through them,
+their eight providers, in the manner of lean4checker. The constants are read from the compiled `.olean` files at
+the private level, so private helpers are included. They are re-sent to the kernel on top of a base
+environment that contains only the non-project imports of the project modules.
+
+Run `lake build` first. Then copy this file to a `.lean` file outside the project tree and run it
+from the project root:
+
+    cp checks/KernelReplay.lean.txt /tmp/KernelReplay.lean
+    lake env lean --run /tmp/KernelReplay.lean
+
+It should end with `KERNEL REPLAY OK: 2071 constants accepted`. If a project constant is already in the
+base environment, or is unsafe or partial (the kernel replay skips those), the program stops before the replay
+with a line beginning `KERNEL REPLAY INCOMPLETE:` and exit status 1. With the argument `tamper` it first
+replaces the proof of `StationaryKFP.transportOperator_eq` by the proof of
+`StationaryKFP.transportOperator_eq_decomposition`; the kernel must then reject the replay, with a
+line beginning `KERNEL REPLAY REJECTED:` and exit status 1.
+-/
+
+open Lean
+
+def isProject (m : Name) : Bool := (`StationaryKFP).isPrefixOf m
+
+def main (args : List String) : IO UInt32 := do
+  initSearchPath (← findSysroot)
+  let env ← importModules #[{ module := `StationaryKFP }] {}
+    (level := .private)
+  let mods := env.header.moduleNames
+  let projMods := mods.filter isProject
+  let mut newConsts : Std.HashMap Name ConstantInfo := {}
+  for (nm, ci) in env.constants.map₁.toList do
+    if let some i := env.getModuleIdxFor? nm then
+      if isProject mods[i]! then
+        newConsts := newConsts.insert nm ci
+  let mut baseImports : Array Import := #[]
+  for h : i in [0:mods.size] do
+    if isProject mods[i] then
+      for imp in env.header.moduleData[i]!.imports do
+        if !isProject imp.module && !(baseImports.any (·.module == imp.module)) then
+          baseImports := baseImports.push { module := imp.module }
+  let base ← importModules baseImports {} (level := .private)
+  let mut skipped : Array Name := #[]
+  let mut todo : Std.HashMap Name ConstantInfo := {}
+  for (nm, ci) in newConsts.toList do
+    if base.contains nm then skipped := skipped.push nm else todo := todo.insert nm ci
+  let nPrivate := (todo.toList.filter fun (nm, _) => isPrivateName nm).length
+  let nThm := (todo.toList.filter fun (_, ci) => ci matches .thmInfo _).length
+  let nDefn := (todo.toList.filter fun (_, ci) => ci matches .defnInfo _).length
+  let nAxiom := (todo.toList.filter fun (_, ci) => ci matches .axiomInfo _).length
+  let nOpaque := (todo.toList.filter fun (_, ci) => ci matches .opaqueInfo _).length
+  let unsafeOrPartial := todo.toList.filter (fun (_, ci) => ci.isUnsafe || ci.isPartial)
+  IO.println s!"project modules: {projMods.size}"
+  IO.println s!"base imports (non-project): {baseImports.size}"
+  IO.println s!"project constants: {newConsts.size}; already in base, skipped: {skipped.size} {skipped}"
+  IO.println s!"to replay: {todo.size} (private {nPrivate}; theorems {nThm}; definitions {nDefn}; axioms {nAxiom}; opaque {nOpaque})"
+  IO.println s!"unsafe or partial (the replay skips these): {unsafeOrPartial.map (·.1)}"
+  if !skipped.isEmpty || !unsafeOrPartial.isEmpty then
+    IO.println s!"KERNEL REPLAY INCOMPLETE: {skipped.size} already in the base, {unsafeOrPartial.length} unsafe or partial"
+    return 1
+  if args == ["tamper"] then
+    let some (.thmInfo t) := todo[`StationaryKFP.transportOperator_eq]? | throw <| .userError "no target"
+    let some (.thmInfo d) := todo[`StationaryKFP.transportOperator_eq_decomposition]? | throw <| .userError "no donor"
+    todo := todo.insert t.name (.thmInfo { t with value := d.value })
+    IO.println "TAMPERED: transportOperator_eq now carries the proof of transportOperator_eq_decomposition"
+  try
+    let _ ← base.toKernelEnv.replay todo
+    IO.println s!"KERNEL REPLAY OK: {todo.size} constants accepted"
+    return 0
+  catch e =>
+    IO.println s!"KERNEL REPLAY REJECTED: {(toString e).take 300}"
+    return 1

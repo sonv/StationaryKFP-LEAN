@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "manifest_state": "AUTHOR_APPROVED",
+  "seal_limits": {
+    "max_body_lines": 3,
+    "max_body_bytes": 240
+  },
+  "anchors": [
+    {
+      "id": "thm_intro_weighted_L2_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "TSV",
+        "approved_at": "2026-11-10",
+        "approval_ref": "AUTHOR_RULINGS.md#approval",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+        "range": "main-ndim-projection.tex:285-306"
+      },
+      "contract": {
+        "id": "thm:intro-weighted-L2",
+        "version": "1"
+      },
+      "path": "StationaryKFP/Frozen/WeightedL2Approximation.lean",
+      "export": "StationaryKFP.weighted_L2_approximation",
+      "implementation": {
+        "module": "StationaryKFP.Provider.WeightedL2Approximation",
+        "export": "StationaryKFP.Provider.weighted_L2_approximation"
+      },
+      "split_policy": {
+        "source_group": "thm:intro-weighted-L2",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "AUTHOR_RULINGS.md#approval"
+      },
+      "abi_sha256": "d82eaec71280607161260b75d8952ba2322f5d94940978d6467e72cb5ed677f1",
+      "definition_closure": [],
+      "state": "SEALED",
+      "prefix_sha256": "5c21563cfb35589ae33c025ccc26eacb6b2a1e61b148dc4c39e38bce56e968d2",
+      "suffix_sha256": "a8cd5b925b88fd90e2d5bb0beb9493e806791185ca32c642c11e15d52f28a6aa",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm_intro_structure_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "TSV",
+        "approved_at": "2026-11-10",
+        "approval_ref": "AUTHOR_RULINGS.md#approval",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+        "range": "main-ndim-projection.tex:367-396"
+      },
+      "contract": {
+        "id": "thm:intro-structure",
+        "version": "1"
+      },
+      "path": "StationaryKFP/Frozen/ProjectionStructure.lean",
+      "export": "StationaryKFP.projection_structure",
+      "implementation": {
+        "module": "StationaryKFP.Provider.ProjectionStructure",
+        "export": "StationaryKFP.Provider.projection_structure"
+      },
+      "split_policy": {
+        "source_group": "thm:intro-structure",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "AUTHOR_RULINGS.md#approval"
+      },
+      "abi_sha256": "f7cfbc70ed3cf23e844973671b1688cc037119f8e8ec382be5fc7e0011de52b5",
+      "definition_closure": [],
+      "state": "SEALED",
+      "prefix_sha256": "c52a167e61d1621c9073c7f759ca2b77c9b07d475ee0ad24dfe8efa70b1750f9",
+      "suffix_sha256": "a8cd5b925b88fd90e2d5bb0beb9493e806791185ca32c642c11e15d52f28a6aa",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm_selected_stationary_limit_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "TSV",
+        "approved_at": "2026-11-10",
+        "approval_ref": "AUTHOR_RULINGS.md#approval",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+        "range": "main-ndim-projection.tex:464-490"
+      },
+      "contract": {
+        "id": "thm:selected-stationary-limit",
+        "version": "1"
+      },
+      "path": "StationaryKFP/Frozen/SelectedStationaryLimit.lean",
+      "export": "StationaryKFP.selected_stationary_limit",
+      "implementation": {
+        "module": "StationaryKFP.Provider.SelectedStationaryLimit",
+        "export": "StationaryKFP.Provider.selected_stationary_limit"
+      },
+      "split_policy": {
+        "source_group": "thm:selected-stationary-limit",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "AUTHOR_RULINGS.md#approval"
+      },
+      "abi_sha256": "545ce0f9a65dc7634b958caa66d606b1a55d8ed4e20be1322f959b6745bd18fc",
+      "definition_closure": [],
+      "state": "SEALED",
+      "prefix_sha256": "2a7087e3d4cc631b56cba06899edf61fba7ab1d146061fe20efa028a83d6ebe3",
+      "suffix_sha256": "a8cd5b925b88fd90e2d5bb0beb9493e806791185ca32c642c11e15d52f28a6aa",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm_intro_rate_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "TSV",
+        "approved_at": "2026-11-10",
+        "approval_ref": "AUTHOR_RULINGS.md#approval",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+        "range": "main-ndim-projection.tex:561-577"
+      },
+      "contract": {
+        "id": "thm:intro-rate",
+        "version": "1"
+      },
+      "path": "StationaryKFP/Frozen/RateIffTransportCorrector.lean",
+      "export": "StationaryKFP.rate_iff_transport_corrector",
+      "implementation": {
+        "module": "StationaryKFP.Provider.RateIffTransportCorrector",
+        "export": "StationaryKFP.Provider.rate_iff_transport_corrector"
+      },
+      "split_policy": {
+        "source_group": "thm:intro-rate",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "AUTHOR_RULINGS.md#approval"
+      },
+      "abi_sha256": "8728c585f5f187d323295249f1168230acc92df4969dadc8473da91c02c3a043",
+      "definition_closure": [],
+      "state": "SEALED",
+      "prefix_sha256": "01960cffc14701495790b75e5c4c9331426a433cbedffb4e4655ce0e9566c444",
+      "suffix_sha256": "a8cd5b925b88fd90e2d5bb0beb9493e806791185ca32c642c11e15d52f28a6aa",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "stationary_approx_existsUnique_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "TSV",
+        "approved_at": "2026-11-10",
+        "approval_ref": "AUTHOR_RULINGS.md#approval",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+        "range": "main-ndim-projection.tex:219-241"
+      },
+      "contract": {
+        "id": "sec:intro.stationary-approx-existence-uniqueness",
+        "version": "1"
+      },
+      "path": "StationaryKFP/Frozen/ExistsUniqueIsCorrectedStationaryDensity.lean",
+      "export": "StationaryKFP.existsUnique_isCorrectedStationaryDensity",
+      "implementation": {
+        "module": "StationaryKFP.Provider.ExistsUniqueIsCorrectedStationaryDensity",
+        "export": "StationaryKFP.Provider.existsUnique_isCorrectedStationaryDensity"
+      },
+      "split_policy": {
+        "source_group": "sec:intro.stationary-densities",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "AUTHOR_RULINGS.md#R4"
+      },
+      "abi_sha256": "3f0e576f476b371c11bbf7f91a0c1dd7daae1936d325f5aff92af2b51790e09d",
+      "definition_closure": [],
+      "state": "SEALED",
+      "prefix_sha256": "9b1acbab96da735d580200aad7b4744503b4676710d12441353480f713c71b44",
+      "suffix_sha256": "a8cd5b925b88fd90e2d5bb0beb9493e806791185ca32c642c11e15d52f28a6aa",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "stationary_approx_positive_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "TSV",
+        "approved_at": "2026-11-11",
+        "approval_ref": "AUTHOR_RULINGS.md#R5",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+        "range": "main-ndim-projection.tex:219-241"
+      },
+      "contract": {
+        "id": "sec:intro.stationary-approx-positivity",
+        "version": "1"
+      },
+      "path": "StationaryKFP/Frozen/PosOfIsCorrectedStationaryDensity.lean",
+      "export": "StationaryKFP.pos_of_isCorrectedStationaryDensity",
+      "implementation": {
+        "module": "StationaryKFP.Provider.PosOfIsCorrectedStationaryDensity",
+        "export": "StationaryKFP.Provider.pos_of_isCorrectedStationaryDensity"
+      },
+      "split_policy": {
+        "source_group": "sec:intro.stationary-densities",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "AUTHOR_RULINGS.md#R4"
+      },
+      "abi_sha256": "8d11d521621860c0e557089d70d6f54a41537533ca3291e72393a2a7ac4b3ebc",
+      "definition_closure": [],
+      "state": "SEALED",
+      "prefix_sha256": "f5e23bdfb6382ab88bf14e2eae7fb4c477ce3035023ec651908ca27e32da64c3",
+      "suffix_sha256": "a8cd5b925b88fd90e2d5bb0beb9493e806791185ca32c642c11e15d52f28a6aa",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "stationary_kfp_existence_of_hp_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "TSV",
+        "approved_at": "2026-11-25",
+        "approval_ref": "AUTHOR_RULINGS.md#R8",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+        "range": "main-ndim-projection.tex:219-241,1599-1603,5363-5483"
+      },
+      "contract": {
+        "id": "app:weighted-smoothness.conditional-existence",
+        "version": "1"
+      },
+      "path": "StationaryKFP/Frozen/ExistsIsKineticStationaryDensityOfHpDensity.lean",
+      "export": "StationaryKFP.exists_isKineticStationaryDensity_of_hpDensity",
+      "implementation": {
+        "module": "StationaryKFP.Provider.ExistsIsKineticStationaryDensityOfHpDensity",
+        "export": "StationaryKFP.Provider.exists_isKineticStationaryDensity_of_hpDensity"
+      },
+      "split_policy": {
+        "source_group": "app:weighted-smoothness",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "AUTHOR_RULINGS.md#R8"
+      },
+      "abi_sha256": "bfc248491681642f207e4bf4346666fa216d12ebeb847daa2f992f965df2221f",
+      "definition_closure": [],
+      "state": "SEALED",
+      "prefix_sha256": "af5ffbc657dea123e33dcecec69650d0cbe4870a3a2cad45bf966431b42bcc42",
+      "suffix_sha256": "a8cd5b925b88fd90e2d5bb0beb9493e806791185ca32c642c11e15d52f28a6aa",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "stationary_kfp_hp_iff_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "TSV",
+        "approved_at": "2026-11-25",
+        "approval_ref": "AUTHOR_RULINGS.md#R8",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "1f1676ff12724578c019941510e808fe2e15806c",
+        "range": "main-ndim-projection.tex:219-241,5363-5483"
+      },
+      "contract": {
+        "id": "app:weighted-smoothness.hp-correspondence",
+        "version": "1"
+      },
+      "path": "StationaryKFP/Frozen/HpDensityIffExistsIsKineticStationaryDensity.lean",
+      "export": "StationaryKFP.hpDensity_iff_exists_isKineticStationaryDensity",
+      "implementation": {
+        "module": "StationaryKFP.Provider.HpDensityIffExistsIsKineticStationaryDensity",
+        "export": "StationaryKFP.Provider.hpDensity_iff_exists_isKineticStationaryDensity"
+      },
+      "split_policy": {
+        "source_group": "app:weighted-smoothness",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "AUTHOR_RULINGS.md#R8"
+      },
+      "abi_sha256": "3b1d409a717c7aa80e3a13e538a4fa8ded7922074ef69e00071492d671626f1c",
+      "definition_closure": [],
+      "state": "SEALED",
+      "prefix_sha256": "a6df73b66826b8e79f6593a62878ee2c4da364ca4c78ee1a0a0a538223e3d53d",
+      "suffix_sha256": "a8cd5b925b88fd90e2d5bb0beb9493e806791185ca32c642c11e15d52f28a6aa",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    }
+  ]
+}

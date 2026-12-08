@@ -1,0 +1,23 @@
+import StationaryKFP
+
+/-!
+Axiom check of the eight frozen theorems. Copy this file to a `.lean` file outside the project
+tree (a Lean file with a `#` command inside the tree fails the lint of `scripts/check_seals.py`)
+and run it from the project root:
+
+    cp checks/PrintAxioms.lean.txt /tmp/PrintAxioms.lean
+    lake env lean /tmp/PrintAxioms.lean
+
+For each theorem the output should be
+`'<name>' depends on axioms: [propext, Classical.choice, Quot.sound]`: the three standard axioms
+of Lean and no other. Lean breaks long messages, so a message may span several lines.
+-/
+
+#print axioms StationaryKFP.weighted_L2_approximation
+#print axioms StationaryKFP.projection_structure
+#print axioms StationaryKFP.selected_stationary_limit
+#print axioms StationaryKFP.rate_iff_transport_corrector
+#print axioms StationaryKFP.existsUnique_isCorrectedStationaryDensity
+#print axioms StationaryKFP.pos_of_isCorrectedStationaryDensity
+#print axioms StationaryKFP.exists_isKineticStationaryDensity_of_hpDensity
+#print axioms StationaryKFP.hpDensity_iff_exists_isKineticStationaryDensity
