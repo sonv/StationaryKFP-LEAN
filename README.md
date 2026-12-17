@@ -3,7 +3,7 @@
 A Lean 4 formalization of the main results of
 
 > Yoichiro Mori, Chanoknun Sintavanuruk and Truong-Son Van,
-> *Sharp stationary diffusion approximation for Langevin dynamics in arbitrary dimension*
+> *Sharp stationary advection-diffusion approximation for kinetic Langevin dynamics in arbitrary dimension*
 > (manuscript),
 
 in every dimension n ≥ 2. The paper compares two stationary densities. The first, ρ, solves the
